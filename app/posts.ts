@@ -19,8 +19,8 @@ export const metadata = {
   },
   alternates: {
     types: {
-      "application/atom+xml": "https://github.psriram.com/atom.xml",
-      "application/rss+xml": "https://github.psriram.com/rss.xml",
+      "application/atom+xml": "https://blogs.psriram.com/atom.xml",
+      "application/rss+xml": "https://blogs.psriram.com/rss.xml",
     },
   },
 };
@@ -46,7 +46,7 @@ export async function getPosts(): Promise<Post[]> {
 
 export async function generateFeed() {
   const posts = await getPosts();
-  const site_url = "https://github.psriram.com/";
+  const site_url = "https://blogs.psriram.com/";
 
   const feedOptions = {
     author: {

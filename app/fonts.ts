@@ -1,15 +1,21 @@
-import { Montserrat, Merriweather } from "next/font/google";
+import { Plus_Jakarta_Sans, Inter, JetBrains_Mono } from "next/font/google";
 
-export const sans = Montserrat({
+export const sans = Plus_Jakarta_Sans({
   subsets: ["latin"],
   display: "swap",
-  weight: ["900"],
-  style: ["normal"],
+  variable: "--font-sans",
 });
 
-export const serif = Merriweather({
+export const body = Inter({
   subsets: ["latin"],
   display: "swap",
-  weight: ["400", "700"],
-  style: ["normal", "italic"],
+  variable: "--font-body",
+});
+
+export const serif = body;
+
+export const mono = JetBrains_Mono({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-mono",
 });

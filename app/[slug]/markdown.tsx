@@ -10,7 +10,7 @@ export function H2({ id, children, ...props }: React.ComponentProps<"h2">) {
   return (
     <h2
       id={id}
-      className="group relative text-3xl font-bold mt-2"
+      className="font-display group relative text-[26px] font-bold tracking-tight leading-snug mt-4 text-[--title]"
       {...props}
     >
       <a href={`#${id}`} className="no-underline text-inherit">
@@ -30,7 +30,7 @@ export function H3({ id, children, ...props }: React.ComponentProps<"h3">) {
   return (
     <h3
       id={id}
-      className="group relative text-2xl font-bold mt-2"
+      className="font-display group relative text-[21px] font-bold tracking-tight leading-snug mt-3 text-[--title]"
       {...props}
     >
       <a href={`#${id}`} className="no-underline text-inherit">
@@ -50,7 +50,7 @@ export function H4({ id, children, ...props }: React.ComponentProps<"h4">) {
   return (
     <h4
       id={id}
-      className="group relative text-xl font-bold mt-2"
+      className="font-display group relative text-[18px] font-semibold tracking-tight mt-2 text-[--title]"
       {...props}
     >
       <a href={`#${id}`} className="no-underline text-inherit">
@@ -95,7 +95,7 @@ export function Pre({
 }: React.ComponentProps<"pre">) {
   return (
     <pre
-      className="-mx-4 overflow-y-auto p-4 text-sm"
+      className="-mx-4 overflow-y-auto p-4 text-[13.5px] leading-relaxed font-mono"
       {...props}
       style={{
         ...style,
@@ -122,20 +122,20 @@ export function Code({
   // Inline code styling
   return (
     <code
-      className="rounded-[10px] bg-[--inlineCode-bg] text-[--inlineCode-text] px-[0.2em] py-[0.15em] whitespace-normal"
+      className="rounded-md bg-[--inlineCode-bg] text-[--inlineCode-text] px-[0.35em] py-[0.12em] text-[0.875em] font-mono whitespace-normal"
       {...props}
     />
   );
 }
 
 export function Table(props: React.ComponentProps<"table">) {
-  return <table className="w-full border-collapse" {...props} />;
+  return <table className="w-full border-collapse text-[14.5px] leading-snug tabular-nums" {...props} />;
 }
 
 export function Th(props: React.ComponentProps<"th">) {
   return (
     <th
-      className="border border-gray-300 dark:border-gray-600 p-2 text-left"
+      className="border border-gray-300 dark:border-gray-600 bg-black/[0.03] dark:bg-white/[0.04] px-3 py-2 text-left font-semibold"
       {...props}
     />
   );
@@ -144,7 +144,7 @@ export function Th(props: React.ComponentProps<"th">) {
 export function Td(props: React.ComponentProps<"td">) {
   return (
     <td
-      className="border border-gray-300 dark:border-gray-600 p-2 text-left"
+      className="border border-gray-300 dark:border-gray-600 px-3 py-2 text-left"
       {...props}
     />
   );

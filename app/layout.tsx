@@ -1,14 +1,15 @@
-import PlausibleProvider from "next-plausible";
+import { Activity } from "react";
+import Script from "next/script";
 import Link from "./Link";
 import HomeLink from "./HomeLink";
-import { serif } from "./fonts";
+import { body, sans, mono } from "./fonts";
 import "./global.css";
 
-export const metadata = {
-  metadataBase: new URL("https://github.psriram.com/"),
-};
+const GA_MEASUREMENT_ID = "G-QPCSJFXMHV";
 
-const Activity: any = Symbol.for("react.activity");
+export const metadata = {
+  metadataBase: new URL("https://blogs.psriram.com/"),
+};
 
 export default function RootLayout({
   children,
@@ -16,11 +17,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={serif.className}>
-      <body className="mx-auto max-w-2xl bg-[--bg] px-5 py-12 text-[--text]">
+    <html lang="en" className={`${body.className} ${body.variable} ${sans.variable} ${mono.variable}`}>
+      <body className="mx-auto max-w-2xl bg-[--bg] px-5 py-12 text-[--text] antialiased">
         <header className="mb-14 flex flex-row place-content-between">
           <HomeLink />
-          <span className="relative top-[4px] italic">
+          <span className="relative top-[4px] text-sm text-gray-600 dark:text-gray-300">
             by{" "}
             <Link
               href="https://www.linkedin.com/in/sriram-prasanth/"
@@ -37,6 +38,18 @@ export default function RootLayout({
         <main>
           <Activity mode="visible">{children}</Activity>
         </main>
+        <Script
+          src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
+          strategy="afterInteractive"
+        />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', '${GA_MEASUREMENT_ID}');
+          `}
+        </Script>
       </body>
     </html>
   );

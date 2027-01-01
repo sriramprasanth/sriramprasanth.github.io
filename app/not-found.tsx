@@ -8,7 +8,7 @@ export default function NotFound() {
       <h1
         className={[
           sans.className,
-          "text-[40px] font-black leading-[44px] text-[--title]",
+          "text-[36px] sm:text-[42px] font-extrabold tracking-tight leading-[1.15] text-[--title]",
         ].join(" ")}
       >
         Not found

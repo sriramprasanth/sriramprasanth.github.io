@@ -12,6 +12,7 @@ import overnight from "overnight/themes/Overnight-Slumber.json";
 import "./markdown.css";
 import remarkGfm from "remark-gfm";
 import * as markdown from "./markdown";
+import Utterances from "./Utterances";
 
 overnight.colors["editor.background"] = "var(--code-bg)";
 
@@ -40,7 +41,7 @@ export default async function PostPage({
         <h1
           className={[
             sans.className,
-            "text-[40px] font-black leading-[44px] text-[--title]",
+            "text-[36px] sm:text-[42px] font-extrabold tracking-tight leading-[1.15] text-[--title]",
           ].join(" ")}
         >
           {data.title}
@@ -177,6 +178,7 @@ export default async function PostPage({
             {/* TODO: This should say Edit when Tangled adds an editor. */}
             <TextLink href={editUrl}>Fork on GitHub</TextLink>
           </p>
+          <Utterances />
         </div>
       </article>
     </>

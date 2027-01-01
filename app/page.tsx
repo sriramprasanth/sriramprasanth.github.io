@@ -42,7 +42,7 @@ function PostTitle({ post }: { post: Post }) {
     <h2
       className={[
         sans.className,
-        "text-[28px] font-black leading-none mb-2",
+        "text-[26px] font-extrabold tracking-tight leading-snug mb-2",
         "text-[--lightLink] dark:text-[--darkLink]",
       ].join(" ")}
       style={
@@ -70,5 +70,5 @@ function PostMeta({ post }: { post: Post }) {
 }
 
 function PostSubtitle({ post }: { post: Post }) {
-  return <p className="mt-1">{post.spoiler}</p>;
+  return <p className="mt-1.5 text-[16px] leading-relaxed text-gray-700 dark:text-gray-300">{post.spoiler}</p>;
 }
